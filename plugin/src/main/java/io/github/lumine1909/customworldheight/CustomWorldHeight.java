@@ -24,6 +24,7 @@ public class CustomWorldHeight extends JavaPlugin implements Listener {
     public static CustomWorldHeight plugin;
     public static LevelConfig levelConfig;
     public static DataHandler dataHandler;
+    public static Metrics metrics;
 
     public static int obtainVersion() {
         try {
@@ -69,7 +70,14 @@ public class CustomWorldHeight extends JavaPlugin implements Listener {
                 getSLF4JLogger().error("Failed to inject log filter for heightmap", e);
             }
         }
-        new Metrics(this, 26056);
+        metrics = new Metrics(this, 26056);
+    }
+
+    @Override
+    public void onDisable() {
+        if (metrics != null) {
+            metrics.shutdown();
+        }
     }
 
     @EventHandler

@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.publish)
+    signing
 }
 
 dependencies {
@@ -38,6 +39,7 @@ mavenPublishing {
         }
     }
 
+    signing.useGpgCmd()
     publishToMavenCentral(true)
     signAllPublications()
 }

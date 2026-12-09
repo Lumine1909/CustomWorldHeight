@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "io.github.lumine1909"
-version = "2.3.1"
+version = "2.4.0"
 description = "A plugin that allows you modify world's height"
 
 repositories {
@@ -39,7 +39,7 @@ java {
 tasks {
     shadowJar {
         archiveVersion.set(version.toString())
-        archiveFileName.set("CustomWorldHeight-${version}+1.20.5-26.3.jar")
+        archiveFileName.set("CustomWorldHeight-${version}+1.20.5-26.4.jar")
         archiveClassifier.set("")
         mergeServiceFiles()
 
@@ -85,6 +85,7 @@ modrinth {
     gameVersions.addAll(generateVersions("26.1", 0, 2))
     gameVersions.addAll(generateVersions("26.2", 0, 0))
     gameVersions.addAll(generateVersions("26.3", 0, 0))
+    gameVersions.addAll(generateVersions("26.4", 0, 0))
 }
 
 fun generateVersions(mm: String, start: Int, end: Int): List<String> = (start..end).map { if (it == 0) mm else "$mm.$it" }
