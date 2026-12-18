@@ -66,7 +66,7 @@ public class LevelConfig implements WorldHeightService {
                 }
             };
             plugin.getSLF4JLogger().info(
-                "Loaded config: value={}, regex={}, height={}, minY={}, logicalHeight={}, dimension={}, couldHeight={}",
+                "Loaded config: value={}, regex={}, height={}, minY={}, logicalHeight={}, dimension={}, cloudHeight={}",
                 name, regex, height, minY, logicalHeight, dimension, cloudHeightStr
             );
             Height h = new Height(height, minY, logicalHeight, cloudHeight);
