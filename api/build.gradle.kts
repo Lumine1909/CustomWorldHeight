@@ -11,7 +11,7 @@ mavenPublishing {
     coordinates(
         groupId = rootProject.group as String,
         artifactId = "CustomWorldHeight-API",
-        version = "0.0.1"
+        version = "0.0.2"
     )
     pom {
         name.set("CustomWorldHeight-API")

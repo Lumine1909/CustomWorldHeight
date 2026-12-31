@@ -1,9 +1,6 @@
 package io.github.lumine1909.customworldheight.config;
 
-import io.github.lumine1909.customworldheight.api.BaseDimensionType;
-import io.github.lumine1909.customworldheight.api.Height;
-import io.github.lumine1909.customworldheight.api.Identifier;
-import io.github.lumine1909.customworldheight.api.WorldHeightService;
+import io.github.lumine1909.customworldheight.api.*;
 import io.github.lumine1909.customworldheight.data.LevelData;
 import org.bukkit.configuration.file.FileConfiguration;
 
@@ -70,7 +67,11 @@ public class LevelConfig implements WorldHeightService {
                 name, regex, height, minY, logicalHeight, dimension, cloudHeightStr
             );
             Height h = new Height(height, minY, logicalHeight, cloudHeight);
-            register(id, name, regex, h, BaseDimensionType.getByName(dimension), false);
+            try {
+                register(id, name, regex, h, BaseDimensionType.getByName(dimension), false);
+            } catch (BadHeightException e) {
+                e.printStackTrace();
+            }
         }
     }
 
@@ -85,23 +86,27 @@ public class LevelConfig implements WorldHeightService {
     }
 
     @Override
-    public void registerWorld(Identifier id, String name, Height height, BaseDimensionType dimensionType, boolean override) {
+    public void registerWorld(Identifier id, String name, Height height, BaseDimensionType dimensionType, boolean override) throws BadHeightException {
         register(id, name, null, height, dimensionType, override);
     }
 
     @Override
-    public void registerRegex(Identifier id, String regex, Height height, BaseDimensionType dimensionType, boolean override) {
+    public void registerRegex(Identifier id, String regex, Height height, BaseDimensionType dimensionType, boolean override) throws BadHeightException {
         register(id, null, regex, height, dimensionType, override);
     }
 
-    private void register(Identifier id, String name, String regex, Height height, BaseDimensionType dimensionType, boolean override) {
+    private void register(Identifier id, String name, String regex, Height height, BaseDimensionType dimensionType, boolean override) throws BadHeightException {
         if (name != null) {
             WORLD_NAME_MAP.put(name, id);
         } else {
             WORLD_REGEX_MAP.put(regex, id);
         }
         if (override || !CACHED_DATA.containsKey(id)) {
-            CACHED_DATA.put(id, dataHandler.createData(id, height, dimensionType));
+            try {
+                CACHED_DATA.put(id, dataHandler.createData(id, height, dimensionType));
+            } catch (Exception e) {
+                throw new BadHeightException(id, height, e);
+            }
         }
     }
 }
