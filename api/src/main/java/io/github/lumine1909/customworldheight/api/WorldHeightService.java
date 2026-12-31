@@ -14,15 +14,15 @@ public interface WorldHeightService {
 
     void removeHeight(Identifier id);
 
-    default void registerWorld(Identifier id, String name, Height height, BaseDimensionType dimensionType) {
+    default void registerWorld(Identifier id, String name, Height height, BaseDimensionType dimensionType) throws BadHeightException {
         registerWorld(id, name, height, dimensionType, false);
     }
 
-    void registerWorld(Identifier id, String name, Height height, BaseDimensionType dimensionType, boolean override);
+    void registerWorld(Identifier id, String name, Height height, BaseDimensionType dimensionType, boolean override) throws BadHeightException;
 
-    default void registerRegex(Identifier id, String regex, Height height, BaseDimensionType dimensionType) {
+    default void registerRegex(Identifier id, String regex, Height height, BaseDimensionType dimensionType) throws BadHeightException {
         registerRegex(id, regex, height, dimensionType, false);
     }
 
-    void registerRegex(Identifier id, String regex, Height height, BaseDimensionType dimensionType, boolean override);
+    void registerRegex(Identifier id, String regex, Height height, BaseDimensionType dimensionType, boolean override) throws BadHeightException;
 }
